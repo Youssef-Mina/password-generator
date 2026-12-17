@@ -1,44 +1,30 @@
 # Secure Password Generator
 
-A simple and secure password generator written in Python.
+A simple command-line password generator in Python that uses a cryptographically secure random source.
 
 ## Features
 
-- Generate passwords of custom length.
-- Optionally include digits.
-- Optionally include special symbols.
-- Uses Python's `secrets` module for cryptographically secure password generation.
-- Handles invalid password length input.
+- Passwords of any length you choose
+- Optional digits and optional special symbols
+- Uses Python's `secrets` module (a cryptographically secure generator), not `random`
+- Handles invalid length input
 
-## Technologies Used
+## Built with
 
 - Python 3
-- `secrets` module
-- `string` module
+- `secrets` and `string` from the standard library
 
-## How to Run
-
-1. Clone the repository:
+## How to run
 
 ```bash
 git clone https://github.com/Youssef-Mina/password-generator.git
-```
-
-2. Navigate to the project directory:
-
-```bash
 cd password-generator
-```
-
-3. Run the program:
-
-```bash
 python password_generator.py
 ```
 
-## Example Usage
+## Example
 
-```text
+```
 Do you want Digits? y/n y
 Do you want symbols? y/n y
 Enter Length of Password: 16
@@ -46,27 +32,32 @@ Enter Length of Password: 16
 DIGITS✅
 SYMBOLS✅
 
-Your Password is: a@7D!kP2#xL9$mQ1
+Your Password is a@7D!kP2#xL9$mQ1
 ```
 
-## Project Structure
+## Why `secrets` and not `random`?
 
-```text
+Python's `random` module is predictable: if an attacker learns a few outputs they can work out the rest. `secrets` draws from the operating system's secure random source, which is what you want for passwords, tokens and keys.
+
+## Password strength
+
+Strength comes mostly from length. A password built from N characters picked uniformly from a set of size S has about N × log2(S) bits of entropy. For example, 16 characters from letters, digits and symbols (about 94 characters) is roughly 16 × 6.55 ≈ 105 bits.
+
+## Project structure
+
+```
 password-generator/
-│
 ├── password_generator.py
 └── README.md
 ```
 
-## Future Improvements
+## Roadmap
 
-- Allow generating multiple passwords at once.
-- Validate `y/n` user input.
-- Add password strength analysis.
-- Save generated passwords to a file.
+- Generate several passwords at once
+- Validate the `y/n` answers
+- Show an estimated strength (entropy) for each password
+- Optionally save passwords to a file (with a warning that plain text is unsafe)
 
 ## Author
 
-**Youssef Mina**
-
-GitHub: https://github.com/Youssef-Mina
+Youssef Mina, [GitHub](https://github.com/Youssef-Mina)
